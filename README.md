@@ -1,15 +1,17 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# `{ggst}`
+# `{ggsp}`
 
 <!-- badges: start -->
 
+[![Lifecycle:
+experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
 ## Installation
 
-You can install the development version of `{ggst}` like so:
+You can install the development version of `{ggsp}` like so:
 
 ``` r
 # FILL THIS IN! HOW CAN PEOPLE INSTALL YOUR DEV PACKAGE?
@@ -20,7 +22,7 @@ You can install the development version of `{ggst}` like so:
 You can launch the application by running:
 
 ``` r
-ggst::run_app()
+ggsp::run_app()
 ```
 
 ## About
@@ -31,26 +33,26 @@ This README has been compiled on the
 
 ``` r
 Sys.time()
-#> [1] "2025-06-25 12:06:36 EDT"
+#> [1] "2025-06-27 15:35:06 EDT"
 ```
 
 Here are the tests results and package coverage:
 
 ``` r
 devtools::check(quiet = TRUE)
-#> ══ Documenting ═════════════════════════════════════════════════════════════════
-#> ℹ Installed roxygen2 version (7.3.2) doesn't match required (7.1.1)
-#> ✖ `check()` will not re-document this package
-#> ── R CMD check results ──────────────────────────────────── ggst 0.0.0.9000 ────
-#> Duration: 13.7s
+#> ℹ Loading ggsp
+#> ── R CMD check results ──────────────────────────────────── ggsp 0.0.0.9000 ────
+#> Duration: 15.8s
 #> 
-#> ❯ checking for future file timestamps ... NOTE
-#>   unable to verify current time
-#> 
-#> 0 errors ✔ | 0 warnings ✔ | 1 note ✖
+#> 0 errors ✔ | 0 warnings ✔ | 0 notes ✔
 ```
 
 ``` r
 covr::package_coverage()
-#> Error in loadNamespace(x): there is no package called 'covr'
+#> ggsp Coverage: 94.05%
+#> R/run_app.R: 0.00%
+#> R/app_config.R: 100.00%
+#> R/app_ui.R: 100.00%
+#> R/golem_utils_server.R: 100.00%
+#> R/golem_utils_ui.R: 100.00%
 ```

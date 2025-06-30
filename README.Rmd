@@ -13,7 +13,7 @@ output: github_document
 )
 ```
 
-# `{ggst}`
+# `{ggsp}`
 
 <!-- badges: start -->
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
@@ -21,7 +21,7 @@ output: github_document
 
 ## Installation
 
-You can install the development version of `{ggst}` like so:
+You can install the development version of `{ggsp}` like so:
 
 ```{r}
 # FILL THIS IN! HOW CAN PEOPLE INSTALL YOUR DEV PACKAGE?
@@ -32,7 +32,7 @@ You can install the development version of `{ggst}` like so:
 You can launch the application by running:
 
 ```{r, eval = FALSE}
-ggst::run_app()
+ggsp::run_app()
 ```
 
 ## About
@@ -52,7 +52,7 @@ devtools::check(quiet = TRUE)
 ```
 
 ```{r echo = FALSE}
-unloadNamespace("ggst")
+unloadNamespace("ggsp")
 ```
 
 ```{r, error = TRUE}

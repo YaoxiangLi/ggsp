@@ -10,7 +10,7 @@
 ## to change the name in the app_sys() function in app_config.R /!\
 ##
 golem::fill_desc(
-  pkg_name        = "ggst",                                                     # The name of the golem package (no underscores)
+  pkg_name        = "ggsp",                                                     # The name of the golem package (no underscores)
   pkg_title       = "Interactive Spatial Transcriptomics Toolkit",               # One-line, Title Case
   pkg_description = "A Shiny-based toolkit for interactive visualization of spatial transcriptomics data, starting with 10x Genomics Visium support and extensible to other platforms.",
   authors = person(
@@ -19,7 +19,7 @@ golem::fill_desc(
     email = "liyaoxiang@outlook.com",
     role = c("aut", "cre") # Your role (here author/creator)
   ),
-  repo_url    = "https://github.com/yaoxiangli/ggst",
+  repo_url    = "https://github.com/yaoxiangli/ggsp",
   pkg_version = "0.0.0.9000",                                                    # Starting development version
   set_options = TRUE                                                             # Set {golem} options
 )
@@ -53,7 +53,7 @@ golem::use_utils_server(with_test = TRUE)
 usethis::use_git()
 usethis::use_git_remote(
   name = "origin",
-  url  = "https://github.com/yaoxiangli/ggst.git"
+  url  = "https://github.com/yaoxiangli/ggsp.git"
 )
 
 # You're now set! ----

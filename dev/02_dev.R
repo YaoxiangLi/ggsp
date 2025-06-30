@@ -47,7 +47,7 @@ usethis::use_test("app")
 # Documentation
 
 ## Vignette ----
-usethis::use_vignette("ggst")
+usethis::use_vignette("ggsp")
 devtools::build_vignettes()
 
 ## Code Coverage----

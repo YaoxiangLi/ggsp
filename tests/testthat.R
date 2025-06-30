@@ -7,6 +7,6 @@
 # * https://testthat.r-lib.org/articles/special-files.html
 
 library(testthat)
-library(ggst)
+library(ggsp)
 
-test_check("ggst")
+test_check("ggsp")
