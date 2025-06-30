@@ -70,7 +70,7 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 #   • ns_meta : with columns GES_ID, author, nutrient_stress, PT_ID, Data_Type ("coords"/"value"), path
 # ────────────────────────────────────────────────────────────────────────────────
 
-ct_meta <- ct_meta |> dplyr::filter(ref_data == "Raghavan") |> dplyr::filter(deconv_method == "cell2location")
+# ct_meta <- ct_meta |> dplyr::filter(ref_data == "Raghavan") |> dplyr::filter(deconv_method == "cell2location")
 for (pt in unique(ct_meta$PT_ID)) {
 
   # ──────────────────────────────────────────────────────────────────────────────
@@ -328,7 +328,7 @@ library(stringr)      # for str_replace_all()
 library(RColorBrewer) # for brewer.pal()
 
 # ────────────────────────────────────────────────────────────────────────────────
-# PER‐DECONV_METHOD–REF_DATA–CELL_TYPE ACROSS PATIENTS (updated)
+# PER‐DECONV_METHOD–REF_DATA–CELL_TYPE ACROSS PATIENTS
 # ────────────────────────────────────────────────────────────────────────────────
 
 out_dir <- "across_patients"
@@ -471,6 +471,146 @@ for (i in seq_len(nrow(combos))) {
       full2,
       width     = 2   * ncol_use,
       height    = 2.5 * nrow_use,
+      units     = "in",
+      dpi       = 150,
+      limitsize = FALSE
+    )
+    message("Saved ", fname)
+  }
+}
+
+
+library(dplyr)
+library(tidyr)
+library(stringr)
+library(ggplot2)
+library(patchwork)
+library(cowplot)      # for get_legend()
+library(scales)       # for squish()
+library(RColorBrewer) # for brewer.pal()
+
+out_dir <- "plots_per_ref_data_cell_type_per_patient_comparing_deconv_methods"
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+
+pt_order <- unique(ct_meta$PT_ID)
+ref_list <- unique(ct_meta$ref_data)
+
+for (ref in ref_list) {
+  methods <- ct_meta %>%
+    filter(ref_data == ref, Data_Type=="value") %>%
+    pull(deconv_method) %>%
+    unique()
+  if (length(methods)==0) next
+
+  # get all cell types
+  sample_types <- ct_meta %>%
+    filter(ref_data==ref, deconv_method==methods[1], Data_Type=="value") %>%
+    slice(1) %>% pull(path) %>%
+    read.csv(row.names=1, check.names=FALSE) %>%
+    {
+      coords_p <- ct_meta %>%
+        filter(ref_data==ref, deconv_method==methods[1], Data_Type=="coords") %>%
+        slice(1) %>% pull(path)
+      mat <- .
+      if (nrow(mat) != nrow(read.csv(coords_p, row.names=1))) mat <- t(mat)
+      mat
+    } %>% colnames()
+
+  pal_all <- setNames(
+    colorRampPalette(brewer.pal(8, "Dark2"))(length(sample_types)),
+    sample_types
+  )
+
+  for (pt in pt_order) {
+    if (nrow(filter(ct_meta, ref_data==ref, PT_ID==pt, Data_Type=="value"))==0) next
+
+    row_blocks <- list()
+
+    for (cty in sample_types) {
+      # --- build each method‐panel or placeholder
+      plot_list <- lapply(methods, function(method) {
+        coords_p <- ct_meta %>%
+          filter(ref_data==ref, deconv_method==method,
+                 Data_Type=="coords", PT_ID==pt) %>% pull(path)
+        prop_p   <- ct_meta %>%
+          filter(ref_data==ref, deconv_method==method,
+                 Data_Type=="value",  PT_ID==pt) %>% pull(path)
+
+        if (length(coords_p)==1 && length(prop_p)==1) {
+          coords <- read.csv(coords_p, row.names=1)
+          prop   <- read.csv(prop_p,   row.names=1, check.names=FALSE)
+
+          if (method=="cell2location") {
+            colnames(prop) <- colnames(prop) %>%
+              str_remove("^q05cell_abundance_w_sf_") %>%
+              str_trim()
+          }
+          if (nrow(prop)!=nrow(coords)) prop <- as.data.frame(t(prop), check.names=FALSE)
+
+          df <- bind_cols(
+            as.data.frame(coords) %>% setNames(c("x","y")),
+            prop
+          ) %>% pivot_longer(-c(x,y), names_to="cell_type", values_to="proportion") %>%
+            filter(cell_type==cty)
+
+          if (nrow(df)>0) {
+            ggplot(df, aes(x,y,alpha=proportion)) +
+              geom_point(color=pal_all[cty], size=0.2) +
+              scale_alpha_continuous(limits=c(0,1), range=c(0.1,1), oob=squish) +
+              coord_fixed() + theme_void() +
+              ggtitle(method) + theme(plot.title=element_text(size=9))
+          } else {
+            ggplot() + theme_void() +
+              ggtitle(method) +
+              annotate("text", x=0.5,y=0.5, label="no data") +
+              theme(plot.title=element_text(size=9))
+          }
+        } else {
+          ggplot() + theme_void() +
+            ggtitle(method) +
+            annotate("text", x=0.5,y=0.5, label="no data") +
+            theme(plot.title=element_text(size=9))
+        }
+      })
+
+      # make a label panel with a little left margin
+      label_panel <- ggplot() +
+        annotate("text",
+                 x    = 0,
+                 y    = 0.5,
+                 label= cty,
+                 hjust= 0,
+                 vjust= 0.5) +
+        theme_void() +
+        theme(
+          plot.margin = margin(t = 0, r = 0, b = 0, l = 10, unit = "pt")
+        )
+
+      # combine label + method panels, bump up the first column width
+      row_blocks[[cty]] <- wrap_plots(
+        c(list(label_panel), plot_list),
+        ncol   = length(methods) + 1,
+        widths = c(1.5, rep(1, length(methods))),
+        guides = "collect"
+      )
+    }
+
+    if (length(row_blocks)==0) next
+
+    # stack all rows, put legend at right
+    full <- wrap_plots(row_blocks, ncol=1) & theme(legend.position="right")
+
+    # save
+    fname <- sprintf(
+      "%s_%s_%s_all_celltypes_comparing_methods.pdf",
+      unique(ct_meta$GES_ID[ct_meta$ref_data==ref]),
+      ref, pt
+    )
+    ggsave(
+      file.path(out_dir, fname),
+      full,
+      width     = 2.5   * (length(methods) + 0.5),
+      height    = 1.5 * length(sample_types),
       units     = "in",
       dpi       = 150,
       limitsize = FALSE
