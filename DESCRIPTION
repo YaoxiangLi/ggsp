@@ -1,14 +1,24 @@
 Package: ggsp
 Title: Interactive Spatial Transcriptomics Toolkit
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R: 
     person("Yaoxiang", "Li", , "liyaoxiang@outlook.com", role = c("aut", "cre"))
 Description: A Shiny-based toolkit for interactive visualization of spatial transcriptomics data, starting with 10x Genomics Visium support and extensible to other platforms.
 License: MIT + file LICENSE
 Imports: 
+    cli,
     config,
+    cowplot,
+    dplyr,
+    ggplot2,
     golem,
-    shiny
+    patchwork,
+    RColorBrewer,
+    scales,
+    shiny,
+    stringr,
+    tibble,
+    tidyr
 Encoding: UTF-8
 LazyData: true
 RoxygenNote: 7.3.2

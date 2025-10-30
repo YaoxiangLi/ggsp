@@ -20,12 +20,25 @@ golem::fill_desc(
     role = c("aut", "cre") # Your role (here author/creator)
   ),
   repo_url    = "https://github.com/yaoxiangli/ggsp",
-  pkg_version = "0.0.0.9000",                                                    # Starting development version
+  pkg_version = "0.1.0",                                                    # Starting development version
   set_options = TRUE                                                             # Set {golem} options
 )
 
 ## Install the required dev dependencies ----
 golem::install_dev_deps()
+
+usethis::use_package("dplyr")
+usethis::use_package("tidyr")
+
+usethis::use_package("stringr")
+usethis::use_package("ggplot2")
+usethis::use_package("patchwork")
+usethis::use_package("cowplot")
+usethis::use_package("RColorBrewer")
+usethis::use_package("cli")
+usethis::use_package("scales")
+usethis::use_package("patchwork")
+usethis::use_package("tibble")
 
 ## Create Common Files ----
 ## See ?usethis for more information
