@@ -1,6 +1,6 @@
-# Across‐Patients Deconvolution
+# Plot Each Deconvolution Variable Across Patients
 
-Across‐Patients Deconvolution
+Plot Each Deconvolution Variable Across Patients
 
 ## Usage
 
@@ -13,3 +13,25 @@ plot_across_deconv(
   ncol = 5
 )
 ```
+
+## Arguments
+
+- meta:
+
+  Metadata returned by \[read_spatial_meta()\].
+
+- ref_data:
+
+  Reference-data identifier.
+
+- deconv_method:
+
+  Deconvolution method identifier.
+
+- out_dir:
+
+  Output directory.
+
+- ncol:
+
+  Number of plot columns.

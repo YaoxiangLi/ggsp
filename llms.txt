@@ -1,72 +1,75 @@
-# `{ggsp}`
+# ggsp
+
+[![R-CMD-check](https://github.com/YaoxiangLi/ggsp/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/YaoxiangLi/ggsp/actions/workflows/R-CMD-check.yaml)
+[![pkgdown](https://github.com/YaoxiangLi/ggsp/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/YaoxiangLi/ggsp/actions/workflows/pkgdown.yaml)
+[![Lifecycle:
+experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+`ggsp` makes spatial scatter plots from ordinary data frames. The core
+API is not tied to Visium, transcriptomics, or any particular coordinate
+convention.
 
 ## Installation
 
-You can install the development version of
-[ggsp](https://yaoxiangli.github.io/ggsp/) like so:
+``` r
+
+# install.packages("pak")
+pak::pak("YaoxiangLi/ggsp")
+```
+
+## Generic spatial plotting
 
 ``` r
 
-# FILL THIS IN! HOW CAN PEOPLE INSTALL YOUR DEV PACKAGE?
+library(ggsp)
+
+set.seed(1)
+spots <- expand.grid(column = 1:12, row = 1:8)
+spots$signal <- with(spots, sin(column / 2) + cos(row / 3))
+spots$region <- ifelse(spots$column <= 6, "left", "right")
+
+plot_spatial(
+  spots,
+  x = "column",
+  y = "row",
+  colour = "signal",
+  facet = "region",
+  reverse_y = TRUE,
+  size = 3
+)
 ```
 
-## Run
-
-You can launch the application by running:
+For reusable coordinate metadata, create an explicit spatial object:
 
 ``` r
 
-ggsp::run_app()
+spatial <- ggsp_data(spots, x = "column", y = "row")
+plot_spatial(spatial, colour = "region", size = 3)
 ```
 
-## About
-
-You are reading the doc about version : 0.0.0.9000
-
-This README has been compiled on the
-
-``` r
-
-Sys.time()
-#> [1] "2025-06-27 15:35:06 EDT"
-```
-
-Here are the tests results and package coverage:
-
-``` r
-
-devtools::check(quiet = TRUE)
-#> ℹ Loading ggsp
-#> ── R CMD check results ──────────────────────────────────── ggsp 0.0.0.9000 ────
-#> Duration: 15.8s
-#> 
-#> 0 errors ✔ | 0 warnings ✔ | 0 notes ✔
-```
-
-``` r
-
-covr::package_coverage()
-#> ggsp Coverage: 94.05%
-#> R/run_app.R: 0.00%
-#> R/app_config.R: 100.00%
-#> R/app_ui.R: 100.00%
-#> R/golem_utils_server.R: 100.00%
-#> R/golem_utils_ui.R: 100.00%
-```
+The older
+[`new_ggspData()`](https://yaoxiangli.github.io/ggsp/reference/new_ggspData.md),
+[`build_panel()`](https://yaoxiangli.github.io/ggsp/reference/build_panel.md),
+and
+[`plot_ggsp()`](https://yaoxiangli.github.io/ggsp/reference/plot_ggsp.md)
+interfaces remain available for existing workflows.
 
 # Package index
 
 ## All functions
 
 - [`AddStressScore()`](https://yaoxiangli.github.io/ggsp/reference/AddStressScore.md)
-  : Calculate and append one or more nutrient‐stress scores to a count
-  matrix
+  : Add Gene-Signature Scores to an Expression Matrix
+- [`as_ggsp_data()`](https://yaoxiangli.github.io/ggsp/reference/as_ggsp_data.md)
+  : Convert Input to a Spatial Data Object
 - [`build_panel()`](https://yaoxiangli.github.io/ggsp/reference/build_panel.md)
-  : Build Single Panel
+  : Build One Spatial Panel
 - [`design_layout()`](https://yaoxiangli.github.io/ggsp/reference/design_layout.md)
   : Design Layout
 - [`detect_cores()`](https://yaoxiangli.github.io/ggsp/reference/detect_cores.md)
   : Detect Available Cores
+- [`ggsp_data()`](https://yaoxiangli.github.io/ggsp/reference/ggsp_data.md)
+  : Create a Spatial Data Object
 - [`grid_layout()`](https://yaoxiangli.github.io/ggsp/reference/grid_layout.md)
   : Grid Layout
 - [`map_alpha()`](https://yaoxiangli.github.io/ggsp/reference/map_alpha.md)
@@ -74,23 +77,23 @@ covr::package_coverage()
 - [`map_continuous()`](https://yaoxiangli.github.io/ggsp/reference/map_continuous.md)
   : Continuous Color Mapping
 - [`new_ggspData()`](https://yaoxiangli.github.io/ggsp/reference/new_ggspData.md)
-  : Spatial Data Container
+  : Legacy Spatial Data Constructor
 - [`plot_across_deconv()`](https://yaoxiangli.github.io/ggsp/reference/plot_across_deconv.md)
-  : Across‐Patients Deconvolution
+  : Plot Each Deconvolution Variable Across Patients
 - [`plot_across_nutrient()`](https://yaoxiangli.github.io/ggsp/reference/plot_across_nutrient.md)
-  : Across‐Patients Nutrient‐Stress
+  : Plot Each Nutrient-Stress Variable Across Patients
 - [`plot_ggsp()`](https://yaoxiangli.github.io/ggsp/reference/plot_ggsp.md)
-  : Plot ggspData Collection
+  : Plot a Collection of Spatial Variables
 - [`plot_nutrient_stress()`](https://yaoxiangli.github.io/ggsp/reference/plot_nutrient_stress.md)
-  : Plot nutrient stress maps across patients or per patient across
-  stresses
+  : Plot Legacy Nutrient-Stress Data
 - [`plot_per_patient()`](https://yaoxiangli.github.io/ggsp/reference/plot_per_patient.md)
-  : Per‐Patient Combined Workflow
+  : Plot Combined Spatial Panels Per Patient
+- [`plot_spatial()`](https://yaoxiangli.github.io/ggsp/reference/plot_spatial.md)
+  : Plot Generic Spatial Data
 - [`read_ns_pair_from_counts()`](https://yaoxiangli.github.io/ggsp/reference/read_ns_pair_from_counts.md)
-  : Read one pair of (count‐matrix + coords), compute stress score on
-  the fly
+  : Read Counts and Calculate a Spatial Signature Score
 - [`read_spatial_meta()`](https://yaoxiangli.github.io/ggsp/reference/read_spatial_meta.md)
-  : Read All Spatial Metadata
+  : Read Spatial Workflow Metadata
 - [`run_app()`](https://yaoxiangli.github.io/ggsp/reference/run_app.md)
   : Run the Shiny Application
 

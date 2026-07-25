@@ -1,6 +1,6 @@
-# Plot ggspData Collection
+# Plot a Collection of Spatial Variables
 
-Assemble arbitrary panels into one figure (optionally save)
+Plot a Collection of Spatial Variables
 
 ## Usage
 
@@ -22,32 +22,36 @@ plot_ggsp(
 
 - obj:
 
-  ggspData
+  A \`ggsp_data\` object.
 
 - vars:
 
-  character vector of variables
+  Character vector of columns to plot.
 
 - map_fn:
 
-  single fn or named list mapping var→fn
+  A scale function or named list of scale functions.
 
 - point_params:
 
-  single list or named list var→list
+  A point-argument list or a named list by variable.
 
 - layout:
 
-  list(type="grid"/"design", ncol, design, …)
+  Layout specification with \`type\`, \`ncol\`, \`nrow\`, or \`design\`.
 
 - legend:
 
-  "collect"/"keep"/FALSE
+  Either \`"collect"\`, \`"keep"\`, or \`FALSE\`.
 
 - out_file:
 
-  optional PDF path
+  Optional output path.
 
 - width, height:
 
-  numeric
+  Output dimensions in inches.
+
+## Value
+
+A patchwork object.

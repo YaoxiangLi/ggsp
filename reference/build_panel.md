@@ -1,6 +1,8 @@
-# Build Single Panel
+# Build One Spatial Panel
 
-One ggplot for a single variable in ggspData
+\`build_panel()\` is the backward-compatible single-variable interface.
+It delegates to \[plot_spatial()\], so it also works with objects
+created by \[ggsp_data()\].
 
 ## Usage
 
@@ -18,20 +20,25 @@ build_panel(
 
 - obj:
 
-  ggspData
+  A \`ggsp_data\` object.
 
 - var:
 
-  variable name (in obj\$values)
+  Name of the column to map to colour.
 
 - map_fn:
 
-  aesthetic mapping function
+  Optional colour-scale function. The legacy default is
+  \[map_continuous()\].
 
 - point_params:
 
-  list(size, alpha, color, etc.)
+  Named list passed to \`ggplot2::geom_point()\`.
 
 - title_size:
 
-  size of ggtitle
+  Plot-title size.
+
+## Value
+
+A \`ggplot\` object.

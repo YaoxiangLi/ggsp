@@ -1,7 +1,6 @@
-# Read one pair of (count‐matrix + coords), compute stress score on the fly
+# Read Counts and Calculate a Spatial Signature Score
 
-Read one pair of (count‐matrix + coords), compute stress score on the
-fly
+Read Counts and Calculate a Spatial Signature Score
 
 ## Usage
 
@@ -19,24 +18,24 @@ read_ns_pair_from_counts(
 
 - count_path:
 
-  Path to counts CSV (genes × barcodes)
+  Path to a CSV matrix with genes in rows.
 
 - coord_path:
 
-  Path to coords CSV (barcodes × x,y)
+  Path to a CSV coordinate table with locations in rows.
 
 - stress.genes:
 
-  Character vector of stress genes
+  Signature genes passed to \[AddStressScore()\].
 
 - score.name:
 
-  Name of the new stress‐score row
+  Name of the score row.
 
 - ...:
 
-  Passed to AddStressScore()
+  Additional arguments passed to \[AddStressScore()\].
 
 ## Value
 
-A list(score=1×barcodes matrix, coords=data.frame)
+A list with \`score\` and \`coords\` components.

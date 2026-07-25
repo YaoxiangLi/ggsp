@@ -1,7 +1,7 @@
-# Calculate and append one or more nutrient‐stress scores to a count matrix
+# Add Gene-Signature Scores to an Expression Matrix
 
-Calculate and append one or more nutrient‐stress scores to a count
-matrix
+For each signature, genes are compared with expression-matched control
+genes. The resulting score is appended as a new row.
 
 ## Usage
 
@@ -20,31 +20,28 @@ AddStressScore(
 
 - expr.mat:
 
-  Numeric matrix of expression (genes × samples).
+  Numeric matrix with genes in rows and samples in columns.
 
 - stress.genes:
 
-  Either - a character vector of genes (in which case \`name\` gives its
-  rowname), or - a \*\*named\*\* list of character vectors (one
-  signature per element).
+  A character vector or a named list of character vectors.
 
 - name:
 
-  If \`stress.genes\` is a vector, the row name to use (default
-  "StressScore").
+  Row name used when \`stress.genes\` is a vector.
 
 - nbin:
 
-  Requested number of expression bins (default 25).
+  Number of expression bins.
 
 - ctrl:
 
-  Number of control genes per stress gene (default 100).
+  Number of control genes sampled for each signature gene.
 
 - seed:
 
-  Random seed for reproducibility.
+  Optional random seed.
 
 ## Value
 
-The original matrix with one extra row per signature.
+The input matrix with one row added for each usable signature.

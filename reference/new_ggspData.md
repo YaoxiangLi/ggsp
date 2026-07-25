@@ -1,19 +1,28 @@
-# Spatial Data Container
+# Legacy Spatial Data Constructor
 
-Combine coordinate & value tables into one object
+This compatibility wrapper joins coordinate and value tables. New code
+can call \[ggsp_data()\] directly.
 
 ## Usage
 
 ``` r
-new_ggspData(coords, values)
+new_ggspData(coords, values, key = "spot", x = "x", y = "y")
 ```
 
 ## Arguments
 
 - coords:
 
-  data.frame with columns \`spot\`, \`x\`, \`y\`
+  A data frame containing the key and coordinate columns.
 
 - values:
 
-  data.frame with columns \`spot\` + one column per variable
+  A data frame containing the key and measurement columns.
+
+- key, x, y:
+
+  Column names used for the join and coordinates.
+
+## Value
+
+An object of class \`ggsp_data\`.

@@ -1,6 +1,6 @@
-# Per‐Patient Combined Workflow
+# Plot Combined Spatial Panels Per Patient
 
-Per‐Patient Combined Workflow
+Plot Combined Spatial Panels Per Patient
 
 ## Usage
 
@@ -13,3 +13,25 @@ plot_per_patient(
   ncol = 5
 )
 ```
+
+## Arguments
+
+- meta:
+
+  Metadata returned by \[read_spatial_meta()\].
+
+- ref_data:
+
+  Reference-data identifier.
+
+- deconv_method:
+
+  Deconvolution method identifier.
+
+- out_dir:
+
+  Output directory.
+
+- ncol:
+
+  Number of plot columns.

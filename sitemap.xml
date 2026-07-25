@@ -6,9 +6,11 @@
 <url><loc>https://yaoxiangli.github.io/ggsp/authors.html</loc></url>
 <url><loc>https://yaoxiangli.github.io/ggsp/index.html</loc></url>
 <url><loc>https://yaoxiangli.github.io/ggsp/reference/AddStressScore.html</loc></url>
+<url><loc>https://yaoxiangli.github.io/ggsp/reference/as_ggsp_data.html</loc></url>
 <url><loc>https://yaoxiangli.github.io/ggsp/reference/build_panel.html</loc></url>
 <url><loc>https://yaoxiangli.github.io/ggsp/reference/design_layout.html</loc></url>
 <url><loc>https://yaoxiangli.github.io/ggsp/reference/detect_cores.html</loc></url>
+<url><loc>https://yaoxiangli.github.io/ggsp/reference/ggsp_data.html</loc></url>
 <url><loc>https://yaoxiangli.github.io/ggsp/reference/grid_layout.html</loc></url>
 <url><loc>https://yaoxiangli.github.io/ggsp/reference/index.html</loc></url>
 <url><loc>https://yaoxiangli.github.io/ggsp/reference/map_alpha.html</loc></url>
@@ -19,6 +21,7 @@
 <url><loc>https://yaoxiangli.github.io/ggsp/reference/plot_ggsp.html</loc></url>
 <url><loc>https://yaoxiangli.github.io/ggsp/reference/plot_nutrient_stress.html</loc></url>
 <url><loc>https://yaoxiangli.github.io/ggsp/reference/plot_per_patient.html</loc></url>
+<url><loc>https://yaoxiangli.github.io/ggsp/reference/plot_spatial.html</loc></url>
 <url><loc>https://yaoxiangli.github.io/ggsp/reference/read_ns_pair_from_counts.html</loc></url>
 <url><loc>https://yaoxiangli.github.io/ggsp/reference/read_spatial_meta.html</loc></url>
 <url><loc>https://yaoxiangli.github.io/ggsp/reference/run_app.html</loc></url>

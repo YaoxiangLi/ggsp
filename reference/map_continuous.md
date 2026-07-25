@@ -21,3 +21,7 @@ map_continuous(var, palette = ggplot2::scale_color_viridis_c, name = NULL, ...)
 - name:
 
   legend title
+
+- ...:
+
+  Additional arguments passed to \`palette\`.

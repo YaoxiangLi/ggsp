@@ -1,15 +1,18 @@
-# Plot nutrient stress maps across patients or per patient across stresses
+# Plot Legacy Nutrient-Stress Data
 
-Plot nutrient stress maps across patients or per patient across stresses
+This compatibility function preserves the historical nested-list
+interface. For new workflows, use \`ggsp_data()\` and \`plot_spatial()\`
+directly.
 
 ## Usage
 
 ``` r
 plot_nutrient_stress(
   ns_list,
+  discrete_colors = NULL,
   out_dir,
   mode = c("stress", "patient", "sample"),
-  dot_size = 0.2,
+  dot_size = NULL,
   alpha = 0.9,
   zscore = TRUE,
   ncol = 5,
@@ -20,7 +23,11 @@ plot_nutrient_stress(
   pdf_width = NULL,
   pdf_height = NULL,
   reverse_y = FALSE,
-  palette = "viridis"
+  palette = "viridis",
+  hex_expand = 1.02,
+  legend_dot_size = 0.25,
+  legend_title = "Z-score",
+  na_color = "grey90"
 )
 ```
 
@@ -28,64 +35,72 @@ plot_nutrient_stress(
 
 - ns_list:
 
-  Named list of list(score=matrix, coords=data.frame), or if
-  multi_list=TRUE a named list of such ns_list objects
+  Named list of entries with \`score\` and \`coords\`.
+
+- discrete_colors:
+
+  Optional named colours for categorical scores.
 
 - out_dir:
 
-  Directory to save PDFs
+  Directory for PDF output.
 
 - mode:
 
-  Character: "stress" (one PDF per stress across patients), "patient" or
-  "sample" (one PDF per patient across stresses)
+  Create one file per \`"stress"\` or per \`"sample"\`/\`"patient"\`.
 
-- dot_size:
+- dot_size, alpha:
 
-  Point size
-
-- alpha:
-
-  Point alpha
+  Point appearance.
 
 - zscore:
 
-  Logical: z-transform scores per stress or per patient
+  Standardize values within each variable.
 
 - ncol:
 
-  Number of cols in layout (ignored when multi_list=TRUE)
+  Maximum facet columns.
 
-- width:
+- width, height:
 
-  Width in inches per col
-
-- height:
-
-  Height in inches per row
+  Base dimensions in inches.
 
 - dpi:
 
-  Output DPI
+  Output resolution.
 
 - multi_list:
 
-  Logical: if TRUE, treat ns_list as a list of ns_list's, plot each with
-  ncol=1 and then combine side-by-side
+  Flatten one additional grouping level.
 
-- pdf_width:
+- pdf_width, pdf_height:
 
-  customize the pdf width
-
-- pdf_height:
-
-  customize the pdf height
+  Optional final dimensions.
 
 - reverse_y:
 
-  Logical: reverse y-axis for the spatial maps
+  Reverse image coordinates.
 
 - palette:
 
-  Name of viridis palette ("viridis", "plasma", "magma", "inferno",
-  "cividis") or a custom vector of colors for gradient scale.
+  Continuous palette accepted by \[plot_spatial()\].
+
+- hex_expand:
+
+  Retained for compatibility with earlier hex layouts.
+
+- legend_dot_size:
+
+  Retained for compatibility with earlier legends.
+
+- legend_title:
+
+  Colour legend title.
+
+- na_color:
+
+  Colour used for missing values.
+
+## Value
+
+\`NULL\`, invisibly.

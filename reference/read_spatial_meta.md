@@ -1,6 +1,6 @@
-# Read All Spatial Metadata
+# Read Spatial Workflow Metadata
 
-Scan deconvolution & nutrient‐stress folders into one table
+Scan deconvolution and nutrient-stress folders into one metadata table.
 
 ## Usage
 
@@ -17,16 +17,20 @@ read_spatial_meta(
 
 - ct_dir:
 
-  cell‐type CSV root
+  Cell-type CSV root.
 
 - ns_score_dir:
 
-  nutrient‐stress score CSVs
+  Nutrient-stress score CSV directory.
 
 - ns_coord_dir:
 
-  nutrient‐stress coord CSVs
+  Nutrient-stress coordinate CSV directory.
 
 - exclude_pt:
 
-  PT_IDs to drop
+  Patient identifiers to exclude.
+
+## Value
+
+A data frame containing discovered input files.
