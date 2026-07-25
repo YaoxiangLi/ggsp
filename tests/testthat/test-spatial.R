@@ -240,6 +240,28 @@ test_that("legacy nutrient-stress formals and categorical plotting stay compatib
   ))
 })
 
+test_that("legacy plotting accepts coordinates with default row names by order", {
+  entry <- list(
+    score = matrix(
+      c(1, 2),
+      nrow = 1,
+      dimnames = list("stress", c("spot_a", "spot_b"))
+    ),
+    coords = data.frame(imagecol = c(1, 2), imagerow = c(2, 1))
+  )
+  output <- tempfile("ggsp-default-rows-")
+
+  expect_null(plot_nutrient_stress(
+    list(sample_1 = entry),
+    out_dir = output,
+    mode = "stress",
+    ncol = 1
+  ))
+  expect_true(file.exists(
+    file.path(output, "nutrient_stress_across_patients.pdf")
+  ))
+})
+
 test_that("metadata discovery handles empty and populated folders", {
   root <- tempfile("ggsp-meta-")
   ct <- file.path(root, "ct")

@@ -220,7 +220,11 @@ ns_entry_to_data <- function(entry, sample_name) {
     )
   }
   coordinate_keys <- rownames(coords)
-  if (is.null(coordinate_keys)) {
+  has_default_rows <- is.null(coordinate_keys) || identical(
+    coordinate_keys,
+    as.character(seq_len(nrow(coords)))
+  )
+  if (has_default_rows) {
     if (nrow(coords) != length(locations)) {
       stop("Coordinate and score dimensions do not match.", call. = FALSE)
     }
@@ -303,7 +307,14 @@ legacy_ns_entry <- function(entry, sample_name) {
     locations <- rownames(coords)
   }
   coordinate_keys <- rownames(coords)
-  if (is.null(coordinate_keys)) {
+  has_default_rows <- is.null(coordinate_keys) || identical(
+    coordinate_keys,
+    as.character(seq_len(nrow(coords)))
+  )
+  if (has_default_rows) {
+    if (nrow(coords) != length(locations)) {
+      stop("Coordinate and score dimensions do not match.", call. = FALSE)
+    }
     coordinate_keys <- locations
   }
   location_index <- match(locations, coordinate_keys)
