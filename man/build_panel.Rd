@@ -2,7 +2,7 @@
 % Please edit documentation in R/panels.R
 \name{build_panel}
 \alias{build_panel}
-\title{Build Single Panel}
+\title{Build One Spatial Panel}
 \usage{
 build_panel(
   obj,
@@ -13,16 +13,22 @@ build_panel(
 )
 }
 \arguments{
-\item{obj}{ggspData}
+\item{obj}{A `ggsp_data` object.}
 
-\item{var}{variable name (in obj$values)}
+\item{var}{Name of the column to map to colour.}
 
-\item{map_fn}{aesthetic mapping function}
+\item{map_fn}{Optional colour-scale function. The legacy default is
+[map_continuous()].}
 
-\item{point_params}{list(size, alpha, color, etc.)}
+\item{point_params}{Named list passed to `ggplot2::geom_point()`.}
 
-\item{title_size}{size of ggtitle}
+\item{title_size}{Plot-title size.}
+}
+\value{
+A `ggplot` object.
 }
 \description{
-One ggplot for a single variable in ggspData
+`build_panel()` is the backward-compatible single-variable interface. It
+delegates to [plot_spatial()], so it also works with objects created by
+[ggsp_data()].
 }

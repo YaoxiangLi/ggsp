@@ -6,6 +6,14 @@
 \usage{
 grid_layout(panels, ncol, nrow = NULL)
 }
+\arguments{
+\item{panels}{List of plot objects.}
+
+\item{ncol, nrow}{Number of columns and rows.}
+}
+\value{
+A patchwork object.
+}
 \description{
 Grid Layout
 }

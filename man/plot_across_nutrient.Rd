@@ -2,10 +2,17 @@
 % Please edit documentation in R/pipeline.R
 \name{plot_across_nutrient}
 \alias{plot_across_nutrient}
-\title{Across‐Patients Nutrient‐Stress}
+\title{Plot Each Nutrient-Stress Variable Across Patients}
 \usage{
 plot_across_nutrient(meta, out_dir = "across_patients", ncol = 5)
 }
+\arguments{
+\item{meta}{Metadata returned by [read_spatial_meta()].}
+
+\item{out_dir}{Output directory.}
+
+\item{ncol}{Number of plot columns.}
+}
 \description{
-Across‐Patients Nutrient‐Stress
+Plot Each Nutrient-Stress Variable Across Patients
 }

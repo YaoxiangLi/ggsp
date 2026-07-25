@@ -12,6 +12,8 @@ map_continuous(var, palette = ggplot2::scale_color_viridis_c, name = NULL, ...)
 \item{palette}{function (default viridis_c)}
 
 \item{name}{legend title}
+
+\item{...}{Additional arguments passed to `palette`.}
 }
 \description{
 Default color scale for numeric variables

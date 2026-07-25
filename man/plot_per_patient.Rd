@@ -2,7 +2,7 @@
 % Please edit documentation in R/pipeline.R
 \name{plot_per_patient}
 \alias{plot_per_patient}
-\title{Per‐Patient Combined Workflow}
+\title{Plot Combined Spatial Panels Per Patient}
 \usage{
 plot_per_patient(
   meta,
@@ -12,6 +12,17 @@ plot_per_patient(
   ncol = 5
 )
 }
+\arguments{
+\item{meta}{Metadata returned by [read_spatial_meta()].}
+
+\item{ref_data}{Reference-data identifier.}
+
+\item{deconv_method}{Deconvolution method identifier.}
+
+\item{out_dir}{Output directory.}
+
+\item{ncol}{Number of plot columns.}
+}
 \description{
-Per‐Patient Combined Workflow
+Plot Combined Spatial Panels Per Patient
 }

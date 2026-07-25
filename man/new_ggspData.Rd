@@ -2,15 +2,21 @@
 % Please edit documentation in R/data_class.R
 \name{new_ggspData}
 \alias{new_ggspData}
-\title{Spatial Data Container}
+\title{Legacy Spatial Data Constructor}
 \usage{
-new_ggspData(coords, values)
+new_ggspData(coords, values, key = "spot", x = "x", y = "y")
 }
 \arguments{
-\item{coords}{data.frame with columns `spot`, `x`, `y`}
+\item{coords}{A data frame containing the key and coordinate columns.}
 
-\item{values}{data.frame with columns `spot` + one column per variable}
+\item{values}{A data frame containing the key and measurement columns.}
+
+\item{key, x, y}{Column names used for the join and coordinates.}
+}
+\value{
+An object of class `ggsp_data`.
 }
 \description{
-Combine coordinate & value tables into one object
+This compatibility wrapper joins coordinate and value tables. New code can
+call [ggsp_data()] directly.
 }

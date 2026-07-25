@@ -6,6 +6,14 @@
 \usage{
 design_layout(panels, design)
 }
+\arguments{
+\item{panels}{List of plot objects.}
+
+\item{design}{Patchwork design specification.}
+}
+\value{
+A patchwork object.
+}
 \description{
 Design Layout
 }

@@ -2,7 +2,7 @@
 % Please edit documentation in R/plot.R
 \name{plot_ggsp}
 \alias{plot_ggsp}
-\title{Plot ggspData Collection}
+\title{Plot a Collection of Spatial Variables}
 \usage{
 plot_ggsp(
   obj,
@@ -17,22 +17,25 @@ plot_ggsp(
 )
 }
 \arguments{
-\item{obj}{ggspData}
+\item{obj}{A `ggsp_data` object.}
 
-\item{vars}{character vector of variables}
+\item{vars}{Character vector of columns to plot.}
 
-\item{map_fn}{single fn or named list mapping var→fn}
+\item{map_fn}{A scale function or named list of scale functions.}
 
-\item{point_params}{single list or named list var→list}
+\item{point_params}{A point-argument list or a named list by variable.}
 
-\item{layout}{list(type="grid"/"design", ncol, design, …)}
+\item{layout}{Layout specification with `type`, `ncol`, `nrow`, or `design`.}
 
-\item{legend}{"collect"/"keep"/FALSE}
+\item{legend}{Either `"collect"`, `"keep"`, or `FALSE`.}
 
-\item{out_file}{optional PDF path}
+\item{out_file}{Optional output path.}
 
-\item{width, height}{numeric}
+\item{width, height}{Output dimensions in inches.}
+}
+\value{
+A patchwork object.
 }
 \description{
-Assemble arbitrary panels into one figure (optionally save)
+Plot a Collection of Spatial Variables
 }

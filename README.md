@@ -1,58 +1,46 @@
+# ggsp
 
-<!-- README.md is generated from README.Rmd. Please edit that file -->
+[![R-CMD-check](https://github.com/YaoxiangLi/ggsp/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/YaoxiangLi/ggsp/actions/workflows/R-CMD-check.yaml)
+[![pkgdown](https://github.com/YaoxiangLi/ggsp/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/YaoxiangLi/ggsp/actions/workflows/pkgdown.yaml)
+[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-# `{ggsp}`
-
-<!-- badges: start -->
-
-[![Lifecycle:
-experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
-<!-- badges: end -->
+`ggsp` makes spatial scatter plots from ordinary data frames. The core API is
+not tied to Visium, transcriptomics, or any particular coordinate convention.
 
 ## Installation
 
-You can install the development version of `{ggsp}` like so:
-
-``` r
-# FILL THIS IN! HOW CAN PEOPLE INSTALL YOUR DEV PACKAGE?
+```r
+# install.packages("pak")
+pak::pak("YaoxiangLi/ggsp")
 ```
 
-## Run
+## Generic spatial plotting
 
-You can launch the application by running:
+```r
+library(ggsp)
 
-``` r
-ggsp::run_app()
+set.seed(1)
+spots <- expand.grid(column = 1:12, row = 1:8)
+spots$signal <- with(spots, sin(column / 2) + cos(row / 3))
+spots$region <- ifelse(spots$column <= 6, "left", "right")
+
+plot_spatial(
+  spots,
+  x = "column",
+  y = "row",
+  colour = "signal",
+  facet = "region",
+  reverse_y = TRUE,
+  size = 3
+)
 ```
 
-## About
+For reusable coordinate metadata, create an explicit spatial object:
 
-You are reading the doc about version : 0.0.0.9000
-
-This README has been compiled on the
-
-``` r
-Sys.time()
-#> [1] "2025-06-27 15:35:06 EDT"
+```r
+spatial <- ggsp_data(spots, x = "column", y = "row")
+plot_spatial(spatial, colour = "region", size = 3)
 ```
 
-Here are the tests results and package coverage:
-
-``` r
-devtools::check(quiet = TRUE)
-#> ℹ Loading ggsp
-#> ── R CMD check results ──────────────────────────────────── ggsp 0.0.0.9000 ────
-#> Duration: 15.8s
-#> 
-#> 0 errors ✔ | 0 warnings ✔ | 0 notes ✔
-```
-
-``` r
-covr::package_coverage()
-#> ggsp Coverage: 94.05%
-#> R/run_app.R: 0.00%
-#> R/app_config.R: 100.00%
-#> R/app_ui.R: 100.00%
-#> R/golem_utils_server.R: 100.00%
-#> R/golem_utils_ui.R: 100.00%
-```
+The older `new_ggspData()`, `build_panel()`, and `plot_ggsp()` interfaces remain
+available for existing workflows.

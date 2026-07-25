@@ -2,7 +2,7 @@
 % Please edit documentation in R/utils.R
 \name{AddStressScore}
 \alias{AddStressScore}
-\title{Calculate and append one or more nutrient‐stress scores to a count matrix}
+\title{Add Gene-Signature Scores to an Expression Matrix}
 \usage{
 AddStressScore(
   expr.mat,
@@ -14,23 +14,22 @@ AddStressScore(
 )
 }
 \arguments{
-\item{expr.mat}{Numeric matrix of expression (genes × samples).}
+\item{expr.mat}{Numeric matrix with genes in rows and samples in columns.}
 
-\item{stress.genes}{Either
-- a character vector of genes (in which case `name` gives its rowname), or
-- a **named** list of character vectors (one signature per element).}
+\item{stress.genes}{A character vector or a named list of character vectors.}
 
-\item{name}{If `stress.genes` is a vector, the row name to use (default "StressScore").}
+\item{name}{Row name used when `stress.genes` is a vector.}
 
-\item{nbin}{Requested number of expression bins (default 25).}
+\item{nbin}{Number of expression bins.}
 
-\item{ctrl}{Number of control genes per stress gene (default 100).}
+\item{ctrl}{Number of control genes sampled for each signature gene.}
 
-\item{seed}{Random seed for reproducibility.}
+\item{seed}{Optional random seed.}
 }
 \value{
-The original matrix with one extra row per signature.
+The input matrix with one row added for each usable signature.
 }
 \description{
-Calculate and append one or more nutrient‐stress scores to a count matrix
+For each signature, genes are compared with expression-matched control
+genes. The resulting score is appended as a new row.
 }

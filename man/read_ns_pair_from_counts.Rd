@@ -2,7 +2,7 @@
 % Please edit documentation in R/utils.R
 \name{read_ns_pair_from_counts}
 \alias{read_ns_pair_from_counts}
-\title{Read one pair of (count‐matrix + coords), compute stress score on the fly}
+\title{Read Counts and Calculate a Spatial Signature Score}
 \usage{
 read_ns_pair_from_counts(
   count_path,
@@ -13,19 +13,19 @@ read_ns_pair_from_counts(
 )
 }
 \arguments{
-\item{count_path}{Path to counts CSV (genes × barcodes)}
+\item{count_path}{Path to a CSV matrix with genes in rows.}
 
-\item{coord_path}{Path to coords CSV (barcodes × x,y)}
+\item{coord_path}{Path to a CSV coordinate table with locations in rows.}
 
-\item{stress.genes}{Character vector of stress genes}
+\item{stress.genes}{Signature genes passed to [AddStressScore()].}
 
-\item{score.name}{Name of the new stress‐score row}
+\item{score.name}{Name of the score row.}
 
-\item{...}{Passed to AddStressScore()}
+\item{...}{Additional arguments passed to [AddStressScore()].}
 }
 \value{
-A list(score=1×barcodes matrix, coords=data.frame)
+A list with `score` and `coords` components.
 }
 \description{
-Read one pair of (count‐matrix + coords), compute stress score on the fly
+Read Counts and Calculate a Spatial Signature Score
 }

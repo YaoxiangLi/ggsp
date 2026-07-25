@@ -6,6 +6,12 @@
 \usage{
 detect_cores(leave_free = 1L)
 }
+\arguments{
+\item{leave_free}{Number of physical cores to leave unused.}
+}
+\value{
+A positive integer.
+}
 \description{
 Detect Available Cores
 }

@@ -6,6 +6,14 @@
 \usage{
 map_alpha(name = "value", ...)
 }
+\arguments{
+\item{name}{Legend title.}
+
+\item{...}{Additional arguments passed to the scale.}
+}
+\value{
+A ggplot2 scale.
+}
 \description{
 Default alpha scale for proportions [0,1]
 }

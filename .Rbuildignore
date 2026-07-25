@@ -10,3 +10,6 @@ $run_dev.*
 ^CODE_OF_CONDUCT\.md$
 ^\.github$
 ^_pkgdown\.yml$
+^cell_type_deconvolution$
+^out$
+^Pei_et_al_lineage_list_ns_high_confidence_avg_log2FC_unique\.rds$

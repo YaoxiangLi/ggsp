@@ -2,7 +2,7 @@
 % Please edit documentation in R/meta.R
 \name{read_spatial_meta}
 \alias{read_spatial_meta}
-\title{Read All Spatial Metadata}
+\title{Read Spatial Workflow Metadata}
 \usage{
 read_spatial_meta(
   ct_dir,
@@ -12,14 +12,17 @@ read_spatial_meta(
 )
 }
 \arguments{
-\item{ct_dir}{cell‐type CSV root}
+\item{ct_dir}{Cell-type CSV root.}
 
-\item{ns_score_dir}{nutrient‐stress score CSVs}
+\item{ns_score_dir}{Nutrient-stress score CSV directory.}
 
-\item{ns_coord_dir}{nutrient‐stress coord CSVs}
+\item{ns_coord_dir}{Nutrient-stress coordinate CSV directory.}
 
-\item{exclude_pt}{PT_IDs to drop}
+\item{exclude_pt}{Patient identifiers to exclude.}
+}
+\value{
+A data frame containing discovered input files.
 }
 \description{
-Scan deconvolution & nutrient‐stress folders into one table
+Scan deconvolution and nutrient-stress folders into one metadata table.
 }

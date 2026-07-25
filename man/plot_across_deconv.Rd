@@ -2,7 +2,7 @@
 % Please edit documentation in R/pipeline.R
 \name{plot_across_deconv}
 \alias{plot_across_deconv}
-\title{Across‐Patients Deconvolution}
+\title{Plot Each Deconvolution Variable Across Patients}
 \usage{
 plot_across_deconv(
   meta,
@@ -12,6 +12,17 @@ plot_across_deconv(
   ncol = 5
 )
 }
+\arguments{
+\item{meta}{Metadata returned by [read_spatial_meta()].}
+
+\item{ref_data}{Reference-data identifier.}
+
+\item{deconv_method}{Deconvolution method identifier.}
+
+\item{out_dir}{Output directory.}
+
+\item{ncol}{Number of plot columns.}
+}
 \description{
-Across‐Patients Deconvolution
+Plot Each Deconvolution Variable Across Patients
 }

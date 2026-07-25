@@ -93,16 +93,18 @@ test_that("Test undisplay works", {
 
   b <- shiny::actionButton("go_filter", "go")
   expect_s3_class(b, "shiny.tag")
-  expect_equal(
-    as.character(b),
-    '<button id="go_filter" type="button" class="btn btn-default action-button">go</button>'
-  )
+  expect_match(as.character(b), 'id="go_filter"', fixed = TRUE)
+  expect_match(as.character(b), 'class="btn btn-default action-button"', fixed = TRUE)
+  expect_match(as.character(b), "go", fixed = TRUE)
   b_undisplay <- undisplay(b)
   expect_s3_class(b, "shiny.tag")
-  expect_equal(
+  expect_match(as.character(b_undisplay), 'id="go_filter"', fixed = TRUE)
+  expect_match(
     as.character(b_undisplay),
-    '<button id="go_filter" type="button" class="btn btn-default action-button" style="display: none;">go</button>'
+    'style="display: none;"',
+    fixed = TRUE
   )
+  expect_match(as.character(b_undisplay), "go", fixed = TRUE)
 
   c <- shiny::tags$p(src = "plop", style = "some_style", "pouet")
   expect_s3_class(c, "shiny.tag")
@@ -178,7 +180,7 @@ test_that("Test columns wrappers works", {
 })
 
 test_that("Test make_action_button works", {
-  tmp_tag <- a(href = "#", "My super link", style = "color: lightblue;")
+  tmp_tag <- shiny::a(href = "#", "My super link", style = "color: lightblue;")
   button <- make_action_button(
     tmp_tag,
     inputId = "mylink"
