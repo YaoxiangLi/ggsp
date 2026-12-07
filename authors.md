@@ -9,11 +9,11 @@
 Source:
 [`DESCRIPTION`](https://github.com/YaoxiangLi/ggsp/blob/master/DESCRIPTION)
 
-Li Y (2026). *ggsp: Flexible Visualization of Spatial Data*. R package
-version 0.2.0, <https://yaoxiangli.github.io/ggsp/>.
+Li Y (2026). *ggsp: Spatial Plots with 'ggplot2'*. R package version
+0.2.0, <https://yaoxiangli.github.io/ggsp/>.
 
     @Manual{,
-      title = {ggsp: Flexible Visualization of Spatial Data},
+      title = {ggsp: Spatial Plots with 'ggplot2'},
       author = {Yaoxiang Li},
       year = {2026},
       note = {R package version 0.2.0},

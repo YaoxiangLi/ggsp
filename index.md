@@ -5,11 +5,13 @@
 [![Lifecycle:
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-`ggsp` makes spatial scatter plots from ordinary data frames. The core
-API is not tied to Visium, transcriptomics, or any particular coordinate
-convention.
+`ggsp` creates spatial plots in the `ggplot2` ecosystem. It maps cell or
+spot coordinates to a tissue view and can colour points by protein
+abundance or cell type.
 
 ## Installation
+
+Install the package from GitHub.
 
 ``` r
 
@@ -17,34 +19,28 @@ convention.
 pak::pak("YaoxiangLi/ggsp")
 ```
 
-## Generic spatial plotting
+## Quick start
+
+Plot CD45 abundance at cell coordinates in a simulated spatial
+proteomics sample.
 
 ``` r
 
 library(ggsp)
 
-set.seed(1)
-spots <- expand.grid(column = 1:12, row = 1:8)
-spots$signal <- with(spots, sin(column / 2) + cos(row / 3))
-spots$region <- ifelse(spots$column <= 6, "left", "right")
+cells <- expand.grid(x_um = seq(0, 80, by = 10), y_um = seq(0, 60, by = 10))
+cells$CD45 <- with(cells, exp(-((x_um - 30)^2 + (y_um - 30)^2) / 500))
 
-plot_spatial(
-  spots,
-  x = "column",
-  y = "row",
-  colour = "signal",
-  facet = "region",
-  reverse_y = TRUE,
-  size = 3
-)
+plot_spatial(cells, x = "x_um", y = "y_um", colour = "CD45", size = 3,
+  title = "Spatial proteomics")
 ```
 
 For reusable coordinate metadata, create an explicit spatial object:
 
 ``` r
 
-spatial <- ggsp_data(spots, x = "column", y = "row")
-plot_spatial(spatial, colour = "region", size = 3)
+spatial <- ggsp_data(cells, x = "x_um", y = "y_um")
+plot_spatial(spatial, colour = "CD45", size = 3)
 ```
 
 The older
