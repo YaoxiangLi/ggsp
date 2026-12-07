@@ -1,11 +1,11 @@
 Package: ggsp
-Title: Flexible Visualization of Spatial Data
+Title: Spatial Plots with 'ggplot2'
 Version: 0.2.0
 Authors@R: 
     person("Yaoxiang", "Li", , "liyaoxiang@outlook.com", role = c("aut", "cre"))
 Description: Create consistent spatial scatter plots from arbitrary data frames.
     Coordinates, colour, shape, and facets are selected by column name, making
-    the tools useful across spatial assays and other two-dimensional data.
+    the tools useful for spatial proteomics and other spatial assays.
     Compatibility helpers support existing spatial transcriptomics workflows.
 License: MIT + file LICENSE
 Depends:

@@ -2,7 +2,7 @@
 % Please edit documentation in R/plot.R
 \name{plot_spatial}
 \alias{plot_spatial}
-\title{Plot Generic Spatial Data}
+\title{Plot Spatial Data with ggplot2}
 \usage{
 plot_spatial(
   data,
@@ -66,4 +66,11 @@ A `ggplot` object.
 Create a spatial scatter plot from any data frame. Coordinates and
 aesthetics are selected by column name, so the function is not tied to a
 specific assay, organism, or spatial platform.
+}
+\examples{
+cells <- expand.grid(x_um = seq(0, 80, by = 10), y_um = seq(0, 60, by = 10))
+cells$CD45 <- with(cells, exp(-((x_um - 30)^2 + (y_um - 30)^2) / 500))
+
+plot_spatial(cells, x = "x_um", y = "y_um", colour = "CD45", size = 3,
+  title = "Spatial proteomics")
 }

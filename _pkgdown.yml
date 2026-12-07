@@ -3,3 +3,41 @@ url: https://yaoxiangli.github.io/ggsp/
 template:
   bootstrap: 5
   bootswatch: flatly
+
+navbar:
+  structure:
+    left: [reference, articles, news, ecosystem]
+    right: [search, github]
+  components:
+    ecosystem:
+      text: ggcraft family
+      href: https://yaoxiangli.github.io/ggcraft/
+
+reference:
+  - title: Spatial plots
+    contents:
+      - plot_spatial
+      - ggsp_data
+      - as_ggsp_data
+  - title: Panels and layouts
+    contents:
+      - build_panel
+      - design_layout
+      - grid_layout
+      - map_alpha
+      - map_continuous
+      - plot_per_patient
+  - title: Compatibility and assay workflows
+    contents:
+      - new_ggspData
+      - plot_ggsp
+      - detect_cores
+      - read_spatial_meta
+      - read_ns_pair_from_counts
+      - AddStressScore
+      - plot_across_deconv
+      - plot_across_nutrient
+      - plot_nutrient_stress
+  - title: Interactive app
+    contents:
+      - run_app
